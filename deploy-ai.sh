@@ -37,7 +37,7 @@ cleanup() {
       "${compose[@]}" up -d --no-build --force-recreate ||
       echo "Automatic rollback failed. Inspect $backup" >&2
   fi
-  rm -f -- "$backup/staged.env"
+  if [[ -n ${staged_env:-} ]]; then rm -f -- "$staged_env"; fi
   "${docker_cmd[@]}" image rm "$candidate" >/dev/null 2>&1 || true
   rm -rf -- "$work"
   rmdir /tmp/codex-work 2>/dev/null || true
@@ -57,12 +57,13 @@ printf 'header = "Authorization: Bearer %s"\n' "$key" |
   grep -q '"deepseek-flash"' || { echo 'DeepSeek key, model access or network check failed.' >&2; exit 1; }
 mkdir -p codex-backups
 mkdir "$backup"
+staged_env="$backup/staged.env"
 echo "Backup: $backup"
 if [[ -f .env ]]; then
   touch "$backup/had-env"
-  grep -vE '^[[:space:]]*(export[[:space:]]+)?DEEPSEEK_API_KEY[[:space:]]*=' .env > "$backup/staged.env" || [[ $? == 1 ]]
+  grep -vE '^[[:space:]]*(export[[:space:]]+)?DEEPSEEK_API_KEY[[:space:]]*=' .env > "$staged_env" || [[ $? == 1 ]]
 fi
-printf '\nDEEPSEEK_API_KEY=%s\n' "$key" >> "$backup/staged.env"
+printf '\nDEEPSEEK_API_KEY=%s\n' "$key" >> "$staged_env"
 unset key DEEPSEEK_API_KEY
 sudo -n tar --exclude=./codex-backups --exclude=./.git --exclude=./data --exclude=./uploads --exclude=./logs -czf - . > "$backup/source.tar.gz"
 printf '%s\n' "$old_image" "$old_tag" > "$backup/previous-image"
@@ -75,7 +76,7 @@ changed=1
 for file in "$work"/* "$work"/.dockerignore; do
   cp -R -- "$file" ./
 done
-mv -- "$backup/staged.env" .env
+mv -- "$staged_env" .env
 "${docker_cmd[@]}" tag "$candidate" "$new_tag"
 "${compose[@]}" up -d --no-build --force-recreate
 for attempt in {1..30}; do
