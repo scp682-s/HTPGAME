@@ -1,0 +1,24 @@
+{
+  "name": "htp-game-backend",
+  "version": "2.0.0",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "local": "node start-local.cjs",
+    "dev": "node server.js",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "pm2:stop": "pm2 stop http-backend",
+    "pm2:restart": "pm2 restart http-backend",
+    "pm2:logs": "pm2 logs http-backend"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "openai": "^6.37.0"
+  }
+}

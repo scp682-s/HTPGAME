@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>心宇宙重塑：房树人心里图像趣测 - 手机版</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 页面容器 */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 15px;
+            flex-direction: column;
+        }
+        .page.active {
+            display: flex;
+        }
+
+        /* ==================== 第一页：主界面 ==================== */
+        .page-home {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .home-header {
+            color: white;
+            margin-bottom: 30px;
+        }
+        .home-header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .home-header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .home-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            max-width: 340px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+        .home-card h2 {
+            color: #667eea;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .steps-list {
+            text-align: left;
+            list-style: none;
+        }
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: #444;
+            line-height: 1.5;
+        }
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 50px;
+            font-size: 1.1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ==================== 第二页：拼图控制 ==================== */
+        .page-control {
+            padding-top: 60px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 100;
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-panel h2 {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* 图片选择区域 */
+        .image-selector {
+            border: 3px dashed #ccc;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            background: #fafafa;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        .image-selector.has-image {
+            border-style: solid;
+            border-color: #667eea;
+            background: #fff;
+        }
+        .placeholder-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .placeholder-text {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        .select-image-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #previewImage {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 10px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        /* 难度选择 */
+        .control-group {
+            margin-bottom: 15px;
+        }
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .control-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* 难度词条 */
+        .difficulty-modifiers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f5 100%);
+            border: 1px solid #ffb6c1;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .mod-opt {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+        .mod-opt:active {
+            background: #ffe4ec;
+        }
+        .mod-opt input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #d63384;
+        }
+
+        /* 按钮组 */
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+        .btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+        }
+
+        /* ==================== 图片选择弹窗 ==================== */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .image-modal.active {
+            display: flex;
+        }
+        .image-modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 350px;
+            width: 100%;
+        }
+        .image-modal h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+        .disclaimer-text {
+            font-size: 0.7rem;
+            color: #999;
+            text-align: center;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .image-option {
+            border: 3px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .image-option:active {
+            border-color: #667eea;
+            transform: scale(0.98);
+        }
+        .image-option img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        .close-modal-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .custom-image-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* ==================== 第三页：游戏界面 ==================== */
+        .page-game {
+            padding-top: 60px;
+        }
+
+        .game-panel {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 700px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .puzzle-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 12px;
+            overflow: auto;
+        }
+        .puzzle-area h3 {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* 碎片容器 */
+        .pieces-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            min-height: 70px;
+            max-height: 160px;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 10px;
+            margin-bottom: 6px;
+        }
+        .piece-item {
+            width: 50px;
+            height: 50px;
+            background-size: cover;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border: 2px solid transparent;
+        }
+        .piece-item.selected {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+        .piece-item.dragging {
+            opacity: 0.5;
+        }
+
+        /* 拖动时的浮动碎片 */
+        .drag-ghost {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            border: 2px solid #667eea;
+            transform: translate(-50%, -50%) scale(1.1);
+            transition: transform 0.1s;
+        }
+
+        /* 格子拖动悬停效果 */
+        .grid-cell.drag-over {
+            background: rgba(102, 126, 234, 0.2);
+            border: 2px solid #667eea !important;
+        }
+
+        /* 网格容器 */
+        .grid-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .grid-container {
+            display: grid;
+            gap: 0;
+        }
+        .grid-cell {
+            background: white;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            border: 1px dashed #ccc;
+            position: relative;
+        }
+        .grid-cell:has(.puzzle-piece) {
+            border: none;
+        }
+        .grid-cell.correct {
+            outline: 3px solid #10b981;
+            outline-offset: -2px;
+        }
+        .puzzle-piece {
+            width: 100%;
+            height: 100%;
+            background-size: 100% 100%;
+        }
+        .puzzle-piece.dragging {
+            opacity: 0.5;
+        }
+        .puzzle-piece.selected {
+            outline: 3px solid #667eea;
+            outline-offset: -2px;
+        }
+
+        .game-hint {
+            text-align: center;
+            padding: 30px 15px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .game-hint .hint-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        /* 游戏底部按钮 */
+        .game-bottom-btns {
+            display: flex;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+        }
+        .game-bottom-btns .btn {
+            flex: 1;
+            padding: 12px 10px;
+            font-size: 0.9rem;
+        }
+
+        /* 提示信息 */
+        .game-message {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            color: #667eea;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* 游戏实时信息 */
+        .game-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            margin: 10px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .stat-modifiers {
+            flex-direction: row;
+            gap: 8px;
+        }
+
+        .stat-modifiers .stat-value {
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        /* ==================== 第四页：完成页面 ==================== */
+        .page-complete {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .complete-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 25px;
+            max-width: 320px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .complete-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        .complete-card h2 {
+            color: #10b981;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .complete-stats {
+            margin-bottom: 25px;
+        }
+        .complete-stats p {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .complete-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .complete-btns .btn {
+            width: 100%;
+        }
+
+        /* ==================== 新手教程样式 ==================== */
+        .tutorial-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+        }
+        .tutorial-overlay.active {
+            display: block;
+        }
+        .tutorial-tip {
+            position: fixed;
+            background: white;
+            color: #333;
+            padding: 15px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            font-size: 0.95rem;
+            max-width: 280px;
+            z-index: 10001;
+            text-align: center;
+        }
+        .tutorial-highlight {
+            position: relative;
+            z-index: 10000 !important;
+            box-shadow: 0 0 0 4px #667eea, 0 0 20px rgba(102, 126, 234, 0.5) !important;
+        }
+
+        /* 右上角按钮组 */
+        .top-right-btns {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+        .top-right-btns .back-btn {
+            position: static;
+        }
+
+        /* 音乐控制区域 */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-btn.active {
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* 音乐浮层 */
+        .music-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        .music-overlay.active {
+            display: block;
+        }
+        .music-panel {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            max-height: 550px;
+            z-index: 1001;
+            overflow: hidden;
+        }
+        .music-panel.active {
+            display: flex;
+            flex-direction: column;
+        }
+        .music-panel iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        /* 音乐提示 */
+        .music-tip {
+            background: #fff3cd;
+            color: #856404;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            text-align: center;
+            border-bottom: 1px solid #ffeaa7;
+        }
+
+        /* 本地播放器 */
+        .local-player {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 12px;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+        }
+        .player-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            cursor: pointer;
+            color: white;
+        }
+        .player-info:active {
+            opacity: 0.8;
+        }
+        .song-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-right: 8px;
+        }
+        .toggle-playlist {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .control-btn:active {
+            background: rgba(255,255,255,0.4);
+            transform: scale(0.95);
+        }
+        .control-btn.play-pause {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.9);
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        /* 播放列表 */
+        .playlist {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            margin-top: 8px;
+        }
+        .playlist.active {
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        .playlist-item {
+            padding: 10px 12px;
+            color: white;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .playlist-item:last-child {
+            border-bottom: none;
+        }
+        .playlist-item:active {
+            background: rgba(255,255,255,0.2);
+        }
+        .playlist-item.active {
+            background: rgba(255,255,255,0.15);
+            font-weight: 500;
+        }
+        .playlist-item .index {
+            opacity: 0.7;
+            min-width: 20px;
+        }
+
+        /* 原图预览弹窗 */
+        .preview-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .preview-modal.active {
+            display: flex;
+        }
+        .preview-modal img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+        .preview-modal .close-preview {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* 问卷弹窗 */
+        .survey-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        .survey-modal.active {
+            display: flex;
+        }
+        .survey-modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .survey-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-survey {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .btn-survey:active {
+            transform: scale(0.98);
+        }
+
+        /* 管理员按钮 */
+        .admin-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            color: #667eea;
+            border: none;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        /* 未读徽章样式 */
+        .unread-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(255,68,68,0.4);
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .modal-header h3 {
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        /* 输入框样式 */
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+        .input-group input[type="password"] {
+            letter-spacing: 3px;
+        }
+
+        /* 报告列表样式 */
+        .report-list {
+            list-style: none;
+        }
+        .report-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .report-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+        .report-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .report-item-time {
+            font-size: 0.85rem;
+            color: #999;
+        }
+        .report-item-preview {
+            font-size: 0.9rem;
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 对话界面样式 */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+        .chat-message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+        .chat-message.assistant {
+            background: white;
+            color: #333;
+        }
+        .chat-message.system {
+            background: #fff3cd;
+            color: #856404;
+            font-size: 0.85rem;
+            max-width: 100%;
+        }
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+        .chat-send-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* 加载动画 */
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+        }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== 第一页：主界面 ==================== -->
+    <div class="page page-home active" id="pageHome">
+        <!-- 管理员按钮 -->
+        <button class="admin-btn" id="adminBtn">🔐 管理员</button>
+
+        <div class="home-header">
+            <h1>🏠🌳🧑 心宇宙重塑：房树人心里图像趣测</h1>
+            <p>有趣的图片拼图益智游戏</p>
+        </div>
+        
+        <div class="home-card">
+            <h2>📖 游戏玩法</h2>
+            <ul class="steps-list">
+                <li>
+                    <span class="step-number">1</span>
+                    <span>选择一张房树人图片</span>
+                </li>
+                <li>
+                    <span class="step-number">2</span>
+                    <span>选择拼图难度（2×2 到 6×6）</span>
+                </li>
+                <li>
+                    <span class="step-number">3</span>
+                    <span>点击「生成拼图」开始游戏</span>
+                </li>
+                <li>
+                    <span class="step-number">4</span>
+                    <span>点按碎片和格子进行放置</span>
+                </li>
+                <li>
+                    <span class="step-number">5</span>
+                    <span>完成拼图即可通关！</span>
+                </li>
+            </ul>
+        </div>
+        
+        <button class="start-btn" id="startBtn">
+            <span>🎮</span>
+            <span>开始游戏</span>
+        </button>
+    </div>
+
+    <!-- ==================== 第二页：拼图控制 ==================== -->
+    <div class="page page-control" id="pageControl">
+        <button class="back-btn" id="backToHome">
+            <span>◀</span>
+            <span>返回上级</span>
+        </button>
+        
+        <div class="control-panel">
+            <h2>🎮 拼图控制</h2>
+            
+            <!-- 图片选择 -->
+            <div class="image-selector" id="imageSelector">
+                <div id="placeholderContent">
+                    <div class="placeholder-icon">🖼️</div>
+                    <p class="placeholder-text">点击选择图片</p>
+                </div>
+                <img id="previewImage" src="" alt="预览图" style="display: none;">
+                <button class="select-image-btn" id="selectImageBtn">📁 选择图片</button>
+            </div>
+            
+            <!-- 难度选择 -->
+            <div class="control-group">
+                <label for="gridSize">难度等级</label>
+                <select id="gridSize">
+                    <option value="2">入门 (2×2)</option>
+                    <option value="3" selected>简单 (3×3)</option>
+                    <option value="4">中等 (4×4)</option>
+                    <option value="5">困难 (5×5)</option>
+                    <option value="6">专家 (6×6)</option>
+                </select>
+                
+                <!-- 难度词条 -->
+                <div class="difficulty-modifiers" id="difficultyModifiers" style="display: none;">
+                    <label class="mod-opt" id="modifierRotation" style="display: none;">
+                        <input type="checkbox" id="enableRotation">
+                        <span>🔄 拼图旋转: 存在旋转过180°的拼图</span>
+                    </label>
+                    <label class="mod-opt" id="modifierHidden" style="display: none;">
+                        <input type="checkbox" id="enableHidden">
+                        <span>👻 拼图隐藏: 部分碎片初始不可见</span>
+                    </label>
+                    <label class="mod-opt" id="modifierTrickster" style="display: none;">
+                        <input type="checkbox" id="enableTrickster">
+                        <span>😈 捣蛋鬼: 随机时段移动已放置碎片</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- 按钮 -->
+            <div class="buttons">
+                <button class="btn btn-primary" id="generateBtn" disabled>
+                    <span>🎯 生成拼图</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图片选择弹窗 -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <h3>选择一张图片</h3>
+            <div class="image-grid" id="imageGrid">
+                <!-- 图片选项将由JS生成 -->
+            </div>
+            <input type="file" id="customImageInput" accept="image/*" style="display: none;">
+            <button class="custom-image-btn" id="customImageBtn">📷 自定义图片</button>
+            <p class="disclaimer-text">用户上传的图片版权由用户自行负责，本平台不存储不传播用户图片</p>
+            <button class="close-modal-btn" id="closeModal">取消</button>
+        </div>
+    </div>
+
+    <!-- ==================== 第三页：游戏界面 ==================== -->
+    <div class="page page-game" id="pageGame">
+        <button class="back-btn" id="backToControl">
+            <span>◀</span>
+            <span>返回上级</span>
+        </button>
+        
+        <div class="top-right-btns">
+            <button class="back-btn" id="tutorialBtn">
+                <span>📖</span> 
+                <span>新手教程</span>
+            </button>
+        </div>
+        
+        <!-- 教程遮罩 -->
+        <div class="tutorial-overlay" id="tutorialOverlay">
+            <div class="tutorial-tip" id="tutorialTip">
+                <p id="tutorialText">教程提示</p>
+            </div>
+        </div>
+        
+        <div class="game-panel">
+            <div class="puzzle-area" id="puzzleArea">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3 style="margin: 0;">🧩 拼图游戏</h3>
+                    <button class="btn btn-secondary" id="previewOriginalBtn" style="padding: 6px 12px; font-size: 0.8rem;">🖼️ 原图预览</button>
+                </div>
+                <div class="pieces-container" id="piecesContainer">
+                    <span style="color: #aaa; font-size: 0.85rem;">生成拼图后显示碎片</span>
+                </div>
+                <div class="grid-wrapper">
+                    <div class="game-hint" id="gameHint">
+                        <div class="hint-icon">🖼️</div>
+                        <p>请先选择图片并生成拼图</p>
+                    </div>
+                    <div id="gridContainer" class="grid-container" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- 游戏实时信息 -->
+            <div class="game-stats" id="gameStats" style="display: none;">
+                <div class="stat-item">
+                    <span class="stat-label">步数</span>
+                    <span class="stat-value" id="statMoves">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">耗时</span>
+                    <span class="stat-value" id="statTime">00:00</span>
+                </div>
+                <div class="stat-item stat-modifiers" id="statModifiers" style="display: none;">
+                    <span class="stat-label">难度</span>
+                    <span class="stat-value" id="statModifiersText"></span>
+                </div>
+            </div>
+
+            <p class="game-message" id="message">点按碎片，再点按格子放置</p>
+            <div class="game-bottom-btns">
+                <button class="btn btn-secondary" id="reshuffleBtn" disabled>🔀 打乱</button>
+                <button class="btn btn-warning" id="rotateBtn" style="display: none;" disabled>🔄 翻转</button>
+                <button class="btn btn-success" id="solveBtn" disabled>✨ 自动完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 原图预览弹窗 -->
+    <div class="preview-modal" id="previewModal">
+        <button class="close-preview" id="closePreview">✕</button>
+        <img id="previewModalImage" src="" alt="原图预览">
+    </div>
+
+    <!-- 音乐控制区域 -->
+    <div class="music-overlay" id="musicOverlay"></div>
+    <div class="music-panel" id="musicPanel">
+        <iframe src="https://music.163.com/" allow="autoplay"></iframe>
+
+        <div class="music-tip">💡 如遇无法打开网易云音乐网页，请刷新本网页</div>
+
+        <!-- 本地音乐播放器 -->
+        <div class="local-player">
+            <div class="player-info" id="playerInfo">
+                <div class="song-name" id="songName">未播放</div>
+                <div class="toggle-playlist" id="togglePlaylist">📜</div>
+            </div>
+            
+            <div class="player-controls">
+                <button class="control-btn" id="prevBtn">⏮️</button>
+                <button class="control-btn" id="seekBackBtn">⏪</button>
+                <button class="control-btn play-pause" id="playPauseBtn">▶️</button>
+                <button class="control-btn" id="seekForwardBtn">⏩</button>
+                <button class="control-btn" id="nextBtn">⏭️</button>
+            </div>
+            
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <div class="time-display">
+                <span id="currentTime">0:00</span>
+                <span id="totalTime">0:00</span>
+            </div>
+            
+            <div class="playlist" id="playlist">
+                <!-- 播放列表将由JS生成 -->
+            </div>
+        </div>
+    </div>
+    <div class="music-controls">
+        <button class="music-btn" id="musicBtn">🎵</button>
+    </div>
+    
+    <!-- 隐藏的audio元素 -->
+    <audio id="audioPlayer"></audio>
+
+    <!-- ==================== 第四页：完成页面 ==================== -->
+    <div class="page page-complete" id="pageComplete">
+        <div class="complete-card">
+            <div class="complete-icon">🎉</div>
+            <h2>恭喜完成拼图！</h2>
+            <div class="complete-stats">
+                <p>⏱️ 用时: <span id="completeTime">00:00</span></p>
+                <p>🔄 步数: <span id="completeSteps">0</span></p>
+            </div>
+            <div class="complete-btns">
+                <button class="btn btn-primary" id="viewReportBtn" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📊 查看心理分析报告</button>
+                <button class="btn btn-success" id="healingBtn" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">💚 心理疗愈</button>
+                <button class="btn btn-primary" id="playAgainBtn">🔄 再玩一次</button>
+                <button class="btn btn-secondary" id="backHomeBtn">🏠 返回主页</button>
+                <button class="btn btn-survey" id="surveyBtn">📋 问卷调查</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 问卷弹窗 -->
+    <div class="survey-modal" id="surveyModal">
+        <button class="survey-close" id="closeSurvey">✕</button>
+        <img src="photo/survey.jpg" alt="问卷调查">
+    </div>
+
+    <!-- 管理员登录模态框 -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 管理员登录</h3>
+                <button class="modal-close" id="closeAdminLogin">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>管理员账号</label>
+                    <input type="text" id="adminUsername" placeholder="请输入管理员账号">
+                </div>
+                <div class="input-group">
+                    <label>管理员密码</label>
+                    <input type="password" id="adminPassword" placeholder="请输入管理员密码">
+                </div>
+                <button class="btn btn-primary" id="adminLoginBtn" style="width: 100%;">登录</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 管理员面板模态框 -->
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📊 管理员面板</h3>
+                <button class="modal-close" id="closeAdminPanel">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; color: #666;">欢迎，<span id="adminWelcome"></span></p>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px;">班级管理</h4>
+                    <div class="input-group">
+                        <label>选择班级</label>
+                        <select id="classSelector" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="">加载中...</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="btn btn-primary" id="createClassBtn" style="flex: 1;">➕ 新建班级</button>
+                        <button class="btn btn-warning" id="deleteClassBtn" style="flex: 1;">🗑️ 删除班级</button>
+                    </div>
+                    <button class="btn btn-primary" id="viewClassDataBtn" style="width: 100%; margin-top: 10px;">查看班级数据</button>
+                </div>
+
+                <div style="border-top: 1px solid #eee; padding-top: 15px;">
+                    <button class="btn btn-success" id="exportDataBtn" style="width: 100%;">📥 导出所有数据</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 班级数据查看模态框 -->
+    <div class="modal" id="classDataModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>📋 班级学生疗愈数据</h3>
+                <button class="modal-close" id="closeClassData">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="classDataContent">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>加载中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 心理疗愈列表模态框 -->
+    <div class="modal" id="healingListModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💚 选择报告进行疗愈</h3>
+                <button class="modal-close" id="closeHealingList">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="healingListContent">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>加载中...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 心理疗愈对话模态框 -->
+    <div class="modal" id="healingChatModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💚 心理疗愈对话</h3>
+                <button class="modal-close" id="closeHealingChat">×</button>
+            </div>
+            <p style="text-align:center; font-size:0.75rem; color:#999; margin:10px 20px; line-height:1.4; border-bottom:1px solid #eee; padding-bottom:10px;">
+                ⚠️ 本对话由 AI 辅助提供，仅供心理支持参考，不具备医学诊断或治疗效力。<br>
+                如有严重心理困扰或危机情况，请立即寻求专业心理咨询师或医疗机构的帮助。
+            </p>
+            <div class="modal-body">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-area">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题...">
+                        <button class="chat-send-btn" id="chatSendBtn">发送</button>
+                    </div>
+                    <p id="questionCounter" style="text-align: center; margin-top: 10px; color: #999; font-size: 0.85rem;">剩余提问次数: 3</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户信息提交模态框 -->
+    <div class="modal" id="userInfoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 提交信息</h3>
+                <button class="modal-close" id="closeUserInfo">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 15px; color: #666;">对话已结束，请填写您的信息（可选择匿名）</p>
+                <div class="input-group">
+                    <label>
+                        <input type="checkbox" id="isAnonymous">
+                        匿名提交
+                    </label>
+                </div>
+                <div id="userInfoFields">
+                    <div class="input-group">
+                        <label>选择老师</label>
+                        <select id="teacherSelector" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="">加载中...</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>选择班级</label>
+                        <select id="userClassSelector" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                            <option value="">请先选择老师</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>姓名</label>
+                        <input type="text" id="userName" placeholder="请输入姓名">
+                    </div>
+                    <div class="input-group">
+                        <label>学号</label>
+                        <input type="text" id="userStudentId" placeholder="请输入学号">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="submitUserInfoBtn" style="width: 100%;">提交</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 页面切换 ====================
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            // 如果切换到完成页面，恢复保存的步数和时间
+            if (pageId === 'pageComplete') {
+                const savedTime = localStorage.getItem('lastGameTime');
+                const savedSteps = localStorage.getItem('lastGameSteps');
+                if (savedTime) {
+                    document.getElementById('completeTime').textContent = savedTime;
+                }
+                if (savedSteps) {
+                    document.getElementById('completeSteps').textContent = savedSteps;
+                }
+                console.log('恢复完成页面数据 - 时间:', savedTime, '步数:', savedSteps);
+            }
+        }
+
+        document.getElementById('startBtn').addEventListener('click', () => showPage('pageControl'));
+        document.getElementById('backToHome').addEventListener('click', () => showPage('pageHome'));
+        document.getElementById('backToControl').addEventListener('click', () => showPage('pageControl'));
+        document.getElementById('playAgainBtn').addEventListener('click', () => {
+            showPage('pageControl');
+            window.puzzleGame.resetGame();
+        });
+        document.getElementById('backHomeBtn').addEventListener('click', () => showPage('pageHome'));
+
+        // ==================== 问卷弹窗 ====================
+        const surveyModal = document.getElementById('surveyModal');
+        document.getElementById('surveyBtn').addEventListener('click', () => {
+            surveyModal.classList.add('active');
+        });
+        document.getElementById('closeSurvey').addEventListener('click', () => {
+            surveyModal.classList.remove('active');
+        });
+        surveyModal.addEventListener('click', (e) => {
+            if (e.target === surveyModal) surveyModal.classList.remove('active');
+        });
+
+        // ==================== 图片选择弹窗 ====================
+        const imageList = [
+            { name: '图片1', file: 'photo/1.png' },
+            { name: '图片2', file: 'photo/2.png' },
+            { name: '图片3', file: 'photo/3.jpg' },
+            { name: '图片4', file: 'photo/4.jpg' }
+        ];
+
+        const imageModal = document.getElementById('imageModal');
+        const imageGrid = document.getElementById('imageGrid');
+        const selectImageBtn = document.getElementById('selectImageBtn');
+        const imageSelector = document.getElementById('imageSelector');
+        const closeModal = document.getElementById('closeModal');
+
+        // 生成图片选项
+        imageList.forEach((img, index) => {
+            const option = document.createElement('div');
+            option.className = 'image-option';
+            option.innerHTML = `<img src="${img.file}" alt="${img.name}">`;
+            option.addEventListener('click', () => selectImage(img.file));
+            imageGrid.appendChild(option);
+        });
+
+        selectImageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            imageModal.classList.add('active');
+        });
+        imageSelector.addEventListener('click', () => {
+            imageModal.classList.add('active');
+        });
+        closeModal.addEventListener('click', () => {
+            imageModal.classList.remove('active');
+        });
+
+        // 自定义图片上传
+        const customImageBtn = document.getElementById('customImageBtn');
+        const customImageInput = document.getElementById('customImageInput');
+
+        customImageBtn.addEventListener('click', () => {
+            customImageInput.click();
+        });
+
+        customImageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    selectImage(event.target.result);
+                };
+                reader.readAsDataURL(file);
+                imageModal.classList.remove('active');
+            }
+        });
+
+        async function selectImage(src) {
+            imageModal.classList.remove('active');
+            const previewImage = document.getElementById('previewImage');
+            const placeholderContent = document.getElementById('placeholderContent');
+
+            document.getElementById('generateBtn').disabled = true;
+
+            // 如果是自定义图片（data:image），先校验三要素
+            if (src.startsWith('data:image/')) {
+                const loadingMsg = document.createElement('div');
+                loadingMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:10000;text-align:center;';
+                loadingMsg.innerHTML = '<div style="font-size:2rem;margin-bottom:10px;">🔍</div><div>正在校验图片...</div>';
+                document.body.appendChild(loadingMsg);
+
+                try {
+                    const response = await fetch(window.API_BASE_URL + '/api/validate-image', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ imageSource: src })
+                    });
+                    const result = await response.json();
+                    document.body.removeChild(loadingMsg);
+
+                    if (!response.ok || !result.success || !result.data?.elements) {
+                        alert(result.error || result.data?.message || '图片校验暂不可用，请稍后重试。');
+                        return;
+                    }
+                    if (!result.data.valid) {
+                        const errorMsg = result.data?.message || '图片校验失败';
+                        const elements = result.data?.elements || {};
+                        let details = '缺少的元素：';
+                        if (!elements.house) details += ' 房子';
+                        if (!elements.tree) details += ' 树';
+                        if (!elements.person) details += ' 人物';
+
+                        alert(`❌ ${errorMsg}\n\n${details}\n\n请上传包含房子、树、人物三要素的图片。`);
+                        return;
+                    }
+
+                    // 校验通过，显示提示
+                    const successMsg = document.createElement('div');
+                    successMsg.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#2ecc71;color:white;padding:15px 30px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:10000;font-size:1.1rem;';
+                    successMsg.textContent = '✅ 图片校验通过！';
+                    document.body.appendChild(successMsg);
+                    setTimeout(() => document.body.removeChild(successMsg), 2000);
+                } catch (error) {
+                    document.body.removeChild(loadingMsg);
+                    alert('图片校验失败: ' + error.message);
+                    return;
+                }
+            }
+
+            const img = new Image();
+            img.onload = function() {
+                if (window.puzzleGame) {
+                    window.puzzleGame.originalImage = img;
+                }
+                previewImage.src = src;
+                previewImage.dataset.imageSource = src;
+                previewImage.style.display = 'block';
+                placeholderContent.style.display = 'none';
+                selectImageBtn.textContent = '🔄 重新选择';
+                imageSelector.classList.add('has-image');
+                document.getElementById('generateBtn').disabled = false;
+            };
+            img.onerror = function() {
+                previewImage.removeAttribute('src');
+                delete previewImage.dataset.imageSource;
+                previewImage.style.display = 'none';
+                placeholderContent.style.display = '';
+                imageSelector.classList.remove('has-image');
+                if (window.puzzleGame) window.puzzleGame.originalImage = null;
+                alert('图片加载失败，请检查 photo 文件夹是否完整，或重新选择图片。');
+            };
+            img.src = src;
+        }
+
+        // ==================== 难度词条更新 ====================
+        document.getElementById('gridSize').addEventListener('change', updateDifficultyModifiers);
+        
+        function updateDifficultyModifiers() {
+            const gridSize = parseInt(document.getElementById('gridSize').value);
+            const container = document.getElementById('difficultyModifiers');
+            const rotationMod = document.getElementById('modifierRotation');
+            const hiddenMod = document.getElementById('modifierHidden');
+            const tricksterMod = document.getElementById('modifierTrickster');
+            
+            if (gridSize < 3) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            rotationMod.style.display = gridSize >= 3 ? 'flex' : 'none';
+            hiddenMod.style.display = gridSize >= 4 ? 'flex' : 'none';
+            tricksterMod.style.display = gridSize >= 5 ? 'flex' : 'none';
+            
+            // 更新提示
+            const tricksterCount = gridSize >= 6 ? 5 : '1~3';
+            tricksterMod.title = `在随机时段随机移动${tricksterCount}个拼图碎片`;
+        }
+        updateDifficultyModifiers();
+
+        // ==================== 拼图游戏类 ====================
+        class PuzzleGame {
+            constructor() {
+                this.originalImage = null;
+                this.gridSize = 3;
+                this.pieceData = [];
+                this.cells = [];
+                this.gameState = 'waiting';
+                this.moveCount = 0;
+                this.startTime = null;
+                this.timerInterval = null;
+                this.selectedPiece = null;
+                this.selectedCell = null;
+
+                // 难度词条
+                this.modifiers = { rotation: false, hidden: false, trickster: false };
+                this.rotatedPieces = [];
+                this.hiddenPieces = [];
+                this.tricksterTriggered = false;
+
+                // 拖动相关
+                this.isDragging = false;
+                this.dragGhost = null;
+                this.dragSource = null;
+                this.dragStartPos = { x: 0, y: 0 };
+                this.dragThreshold = 10;
+                this.dragFromGrid = false;
+
+                // DOM元素
+                this.gridContainer = document.getElementById('gridContainer');
+                this.piecesContainer = document.getElementById('piecesContainer');
+                this.gameHint = document.getElementById('gameHint');
+                this.messageEl = document.getElementById('message');
+
+                // API 客户端
+                this.apiClient = new PuzzleClient();
+
+                this.initEvents();
+            }
+            
+            initEvents() {
+                const generateBtn = document.getElementById('generateBtn');
+                generateBtn.addEventListener('click', async () => {
+                    if (window.location.protocol === 'file:') {
+                        alert('请先双击 start-local.cmd 启动本地服务，并在自动打开的网页中生成拼图。');
+                        return;
+                    }
+                    this.gridSize = parseInt(document.getElementById('gridSize').value);
+                    const originalText = generateBtn.innerHTML;
+                    generateBtn.disabled = true;
+                    generateBtn.innerHTML = '⏳ 生成中...';
+                    try {
+                        const generated = await this.generatePuzzle();
+                        if (generated) {
+                            showPage('pageGame');
+                        }
+                    } finally {
+                        generateBtn.disabled = false;
+                        generateBtn.innerHTML = originalText;
+                    }
+                });
+
+                document.getElementById('reshuffleBtn').addEventListener('click', () => this.shufflePieces());
+                document.getElementById('rotateBtn').addEventListener('click', () => this.rotateSelectedPiece());
+                document.getElementById('solveBtn').addEventListener('click', () => this.solvePuzzle());
+            }
+            
+            resetGame() {
+                this.gameState = 'waiting';
+                this.moveCount = 0;
+                this.selectedPiece = null;
+                this.selectedCell = null;
+                this.gridContainer.innerHTML = '';
+                this.piecesContainer.innerHTML = '<span style="color: #aaa; font-size: 0.85rem;">生成拼图后显示碎片</span>';
+                this.gameHint.style.display = 'block';
+                this.gridContainer.style.display = 'none';
+                document.getElementById('reshuffleBtn').disabled = true;
+                document.getElementById('solveBtn').disabled = true;
+                document.getElementById('gameStats').style.display = 'none';
+                this.stopTimer();
+            }
+            
+            async generatePuzzle() {
+                if (!this.originalImage) return false;
+
+                this.selectedPiece = null;
+                this.selectedCell = null;
+
+                document.getElementById('reshuffleBtn').disabled = true;
+                document.getElementById('solveBtn').disabled = true;
+
+                // 读取难度词条
+                this.modifiers.rotation = document.getElementById('enableRotation')?.checked || false;
+                this.modifiers.hidden = document.getElementById('enableHidden')?.checked || false;
+                this.modifiers.trickster = document.getElementById('enableTrickster')?.checked || false;
+
+                // 控制翻转按钮显示
+                const rotateBtn = document.getElementById('rotateBtn');
+                if (this.modifiers.rotation) {
+                    rotateBtn.style.display = 'inline-block';
+                    rotateBtn.disabled = true;
+                } else {
+                    rotateBtn.style.display = 'none';
+                }
+
+                // 清除旧内容
+                this.gridContainer.innerHTML = '';
+                this.piecesContainer.innerHTML = '';
+                this.gameHint.style.display = 'none';
+                this.gridContainer.style.display = 'grid';
+
+                // 调用后端创建游戏
+                try {
+                    const previewImage = document.getElementById('previewImage');
+                    let imageSource = previewImage?.dataset.imageSource || previewImage?.src || '';
+
+                    // 如果是内置图片（http://开头），提取相对路径
+                    if (imageSource.startsWith('http://') || imageSource.startsWith('https://')) {
+                        const url = new URL(imageSource);
+                        imageSource = url.pathname.substring(1); // 去掉开头的 /
+                    }
+
+                    const gameState = await this.apiClient.createGame(imageSource, this.gridSize, this.modifiers);
+
+                    this.gameState = gameState.gameState;
+                    this.moveCount = gameState.moveCount;
+                    this.startTime = Date.now() - (gameState.elapsedSeconds * 1000);
+                    this.startTimer();
+
+                    document.getElementById('reshuffleBtn').disabled = false;
+                    document.getElementById('solveBtn').disabled = false;
+
+                    // 渲染游戏界面
+                    this.renderGameState(gameState);
+                    this.messageEl.textContent = '点按碎片，再点按格子放置';
+                    return true;
+                } catch (error) {
+                    alert('创建游戏失败: ' + error.message);
+                    this.resetGame();
+                    return false;
+                }
+                
+
+            }
+
+            // 渲染游戏状态
+            renderGameState(gameState) {
+                // 计算尺寸
+                const imgWidth = this.originalImage.width;
+                const imgHeight = this.originalImage.height;
+                const imgRatio = imgWidth / imgHeight;
+
+                const maxWidth = Math.min(window.innerWidth - 40, 360);
+                const maxHeight = 400;
+
+                let canvasWidth, canvasHeight;
+                if (imgRatio >= 1) {
+                    canvasWidth = maxWidth;
+                    canvasHeight = canvasWidth / imgRatio;
+                    if (canvasHeight > maxHeight) {
+                        canvasHeight = maxHeight;
+                        canvasWidth = canvasHeight * imgRatio;
+                    }
+                } else {
+                    canvasHeight = maxHeight;
+                    canvasWidth = canvasHeight * imgRatio;
+                    if (canvasWidth > maxWidth) {
+                        canvasWidth = maxWidth;
+                        canvasHeight = canvasWidth / imgRatio;
+                    }
+                }
+
+                this.gridContainer.style.width = canvasWidth + 'px';
+                this.gridContainer.style.height = canvasHeight + 'px';
+                this.gridContainer.style.gridTemplateColumns = `repeat(${gameState.gridSize}, 1fr)`;
+                this.gridContainer.style.gridTemplateRows = `repeat(${gameState.gridSize}, 1fr)`;
+
+                // 绘制完整图片用于生成碎片
+                const fullCanvas = document.createElement('canvas');
+                fullCanvas.width = canvasWidth;
+                fullCanvas.height = canvasHeight;
+                const ctx = fullCanvas.getContext('2d');
+                ctx.drawImage(this.originalImage, 0, 0, canvasWidth, canvasHeight);
+
+                const pieceWidth = canvasWidth / gameState.gridSize;
+                const pieceHeight = canvasHeight / gameState.gridSize;
+
+                // 生成碎片数据映射
+                this.pieceData = [];
+                for (let row = 0; row < gameState.gridSize; row++) {
+                    for (let col = 0; col < gameState.gridSize; col++) {
+                        const pieceCanvas = document.createElement('canvas');
+                        pieceCanvas.width = pieceWidth;
+                        pieceCanvas.height = pieceHeight;
+                        const pieceCtx = pieceCanvas.getContext('2d');
+                        pieceCtx.drawImage(
+                            fullCanvas,
+                            col * pieceWidth, row * pieceHeight, pieceWidth, pieceHeight,
+                            0, 0, pieceWidth, pieceHeight
+                        );
+
+                        this.pieceData.push({
+                            id: `p-${row}-${col}`,
+                            originalRow: row,
+                            originalCol: col,
+                            dataURL: pieceCanvas.toDataURL()
+                        });
+                    }
+                }
+
+                // 创建网格槽位
+                this.cells = [];
+                for (let i = 0; i < gameState.gridSize * gameState.gridSize; i++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'grid-cell';
+                    cell.dataset.index = i;
+                    cell.dataset.row = Math.floor(i / gameState.gridSize);
+                    cell.dataset.col = i % gameState.gridSize;
+                    cell.addEventListener('click', (e) => this.onCellClick(e, cell));
+                    this.gridContainer.appendChild(cell);
+                    this.cells.push(cell);
+                }
+
+                // 渲染棋盘上的碎片
+                gameState.board.forEach((pieceData, index) => {
+                    if (pieceData) {
+                        const piece = this.pieceData.find(p => p.id === pieceData.id);
+                        if (piece) {
+                            const pieceDiv = document.createElement('div');
+                            pieceDiv.className = 'puzzle-piece';
+                            pieceDiv.style.backgroundImage = `url(${piece.dataURL})`;
+                            pieceDiv.dataset.pieceId = piece.id;
+                            pieceDiv.dataset.originalRow = piece.originalRow;
+                            pieceDiv.dataset.originalCol = piece.originalCol;
+
+                            // 旋转状态
+                            if (pieceData.rotated) {
+                                pieceDiv.style.transform = 'rotate(180deg)';
+                                pieceDiv.dataset.rotated = 'true';
+                            }
+
+                            pieceDiv.addEventListener('click', (e) => this.onPuzzlePieceClick(e, pieceDiv));
+                            this.cells[index].appendChild(pieceDiv);
+                            this.bindPuzzlePieceDragEvents(pieceDiv);
+
+                            // 检查是否在正确位置
+                            const cellRow = Math.floor(index / gameState.gridSize);
+                            const cellCol = index % gameState.gridSize;
+                            if (piece.originalRow === cellRow && piece.originalCol === cellCol && !pieceData.rotated) {
+                                this.cells[index].classList.add('correct');
+                            }
+                        }
+                    }
+                });
+
+                // 渲染托盘碎片
+                gameState.tray.forEach(trayPiece => {
+                    const piece = this.pieceData.find(p => p.id === trayPiece.id);
+                    if (piece) {
+                        const pieceDiv = this.createPieceElement(piece, gameState, trayPiece);
+                        this.piecesContainer.appendChild(pieceDiv);
+                        this.bindDragEvents(pieceDiv);
+                    }
+                });
+            }
+
+            // 创建碎片元素
+            createPieceElement(piece, gameState, trayPiece = null) {
+                const pieceDiv = document.createElement('div');
+                pieceDiv.className = 'piece-item';
+                pieceDiv.style.backgroundImage = `url(${piece.dataURL})`;
+                pieceDiv.dataset.pieceId = piece.id;
+                pieceDiv.dataset.originalRow = piece.originalRow;
+                pieceDiv.dataset.originalCol = piece.originalCol;
+
+                // 旋转状态
+                const isRotated = trayPiece ? trayPiece.rotated : false;
+                if (isRotated) {
+                    pieceDiv.style.transform = 'rotate(180deg)';
+                    pieceDiv.dataset.rotated = 'true';
+                }
+
+                // 隐藏状态
+                const isHidden = trayPiece ? trayPiece.hidden : false;
+                if (isHidden) {
+                    pieceDiv.style.display = 'none';
+                    pieceDiv.dataset.hidden = 'true';
+                }
+
+                pieceDiv.addEventListener('click', (e) => this.onPieceClick(e, pieceDiv));
+
+                return pieceDiv;
+            }
+            
+            getRandomIndices(total, count) {
+                const indices = [];
+                const available = Array.from({length: total}, (_, i) => i);
+                for (let i = 0; i < Math.min(count, total); i++) {
+                    const idx = Math.floor(Math.random() * available.length);
+                    indices.push(available.splice(idx, 1)[0]);
+                }
+                return indices;
+            }
+            
+            // 绑定拖动事件（碎片区碎片）
+            bindDragEvents(pieceDiv) {
+                pieceDiv.addEventListener('touchstart', (e) => this.onDragStart(e, pieceDiv, false), { passive: false });
+                pieceDiv.addEventListener('touchmove', (e) => this.onDragMove(e), { passive: false });
+                pieceDiv.addEventListener('touchend', (e) => this.onDragEnd(e), { passive: false });
+            }
+            
+            // 绑定拖动事件（格子内碎片）
+            bindPuzzlePieceDragEvents(pieceDiv) {
+                pieceDiv.addEventListener('touchstart', (e) => this.onDragStart(e, pieceDiv, true), { passive: false });
+                pieceDiv.addEventListener('touchmove', (e) => this.onDragMove(e), { passive: false });
+                pieceDiv.addEventListener('touchend', (e) => this.onDragEnd(e), { passive: false });
+            }
+            
+            // 拖动开始
+            onDragStart(e, pieceDiv, isFromGrid = false) {
+                if (this.gameState !== 'playing') return;
+                
+                const touch = e.touches[0];
+                this.dragStartPos = { x: touch.clientX, y: touch.clientY };
+                this.dragSource = pieceDiv;
+                this.dragFromGrid = isFromGrid;
+                this.isDragging = false;
+                
+                // 不立即阻止默认行为，让点击事件可以触发
+                // 只在确定拖动时才阻止
+            }
+            
+            // 拖动移动
+            onDragMove(e) {
+                if (!this.dragSource || this.gameState !== 'playing') return;
+
+                // 立即阻止默认行为，防止浏览器滚动
+                e.preventDefault();
+
+                const touch = e.touches[0];
+                const dx = touch.clientX - this.dragStartPos.x;
+                const dy = touch.clientY - this.dragStartPos.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                // 超过阈值才开始拖动
+                if (!this.isDragging && distance > this.dragThreshold) {
+                    this.isDragging = true;
+                    this.startDragVisual(touch);
+                }
+
+                if (this.isDragging) {
+                    this.updateDragPosition(touch);
+                    this.updateDragOverCell(touch);
+                }
+            }
+            
+            // 开始拖动视觉效果
+            startDragVisual(touch) {
+                // 创建浮动副本
+                this.dragGhost = document.createElement('div');
+                this.dragGhost.className = 'drag-ghost';
+                this.dragGhost.style.backgroundImage = this.dragSource.style.backgroundImage;
+                this.dragGhost.style.backgroundSize = 'cover';
+                this.dragGhost.style.width = '60px';
+                this.dragGhost.style.height = '60px';
+                this.dragGhost.style.left = touch.clientX + 'px';
+                this.dragGhost.style.top = touch.clientY + 'px';
+                
+                // 如果碎片是旋转的，也旋转副本
+                if (this.dragSource.dataset.rotated === 'true') {
+                    this.dragGhost.style.transform = 'translate(-50%, -50%) scale(1.1) rotate(180deg)';
+                }
+                
+                document.body.appendChild(this.dragGhost);
+                this.dragSource.classList.add('dragging');
+                
+                // 清除之前的选择
+                this.clearSelection();
+                this.messageEl.textContent = '拖动到目标格子放置';
+            }
+            
+            // 更新拖动位置
+            updateDragPosition(touch) {
+                if (this.dragGhost) {
+                    this.dragGhost.style.left = touch.clientX + 'px';
+                    this.dragGhost.style.top = touch.clientY + 'px';
+                }
+            }
+            
+            // 更新拖动悬停的格子
+            updateDragOverCell(touch) {
+                // 清除所有格子的悬停效果
+                this.cells.forEach(cell => cell.classList.remove('drag-over'));
+                
+                // 检测当前手指下的格子
+                const targetCell = this.getCellAtPosition(touch.clientX, touch.clientY);
+                if (targetCell) {
+                    targetCell.classList.add('drag-over');
+                }
+            }
+            
+            // 获取指定位置的格子
+            getCellAtPosition(x, y) {
+                for (const cell of this.cells) {
+                    const rect = cell.getBoundingClientRect();
+                    if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+                        return cell;
+                    }
+                }
+                return null;
+            }
+            
+            // 拖动结束
+            async onDragEnd(e) {
+                if (!this.dragSource) return;
+                
+                // 清除所有格子的悬停效果
+                this.cells.forEach(cell => cell.classList.remove('drag-over'));
+                
+                if (this.isDragging && this.dragGhost) {
+                    // 确实发生了拖动
+                    const touch = e.changedTouches[0];
+                    const targetCell = this.getCellAtPosition(touch.clientX, touch.clientY);
+
+                    if (targetCell) {
+                        const targetIndex = parseInt(targetCell.dataset.index);
+
+                        if (this.dragFromGrid) {
+                            // 从格子内拖动的碎片 - 使用API
+                            const sourceCell = this.dragSource.parentElement;
+                            if (sourceCell !== targetCell) {
+                                const sourceIndex = parseInt(sourceCell.dataset.index);
+                                try {
+                                    const gameState = await this.apiClient.moveCell(sourceIndex, targetIndex);
+                                    this.updateGameState(gameState);
+                                } catch (error) {
+                                    console.error('拖拽移动失败:', error);
+                                }
+                            }
+                        } else {
+                            // 从碎片区拖动的碎片 - 使用API
+                            const pieceId = this.dragSource.dataset.pieceId;
+                            try {
+                                const gameState = await this.apiClient.placeFromTray(pieceId, targetIndex);
+                                this.updateGameState(gameState);
+                            } catch (error) {
+                                console.error('拖拽放置失败:', error);
+                            }
+                        }
+                    }
+                    
+                    // 清除拖动视觉
+                    this.dragGhost.remove();
+                    this.dragGhost = null;
+                    this.dragSource.classList.remove('dragging');
+                } else if (this.dragSource && !this.isDragging) {
+                    // 没有拖动，是点击
+                    if (this.dragFromGrid) {
+                        // 点击格子内的碎片
+                        this.handlePuzzlePieceClick(this.dragSource);
+                    } else {
+                        // 点击碎片区的碎片
+                        this.handlePieceClick(this.dragSource);
+                    }
+                }
+                
+                this.isDragging = false;
+                this.dragSource = null;
+                this.dragFromGrid = false;
+            }
+            
+            // 处理碎片点击（从touch事件调用）
+            handlePieceClick(pieceDiv) {
+                if (this.gameState !== 'playing') return;
+
+                // 取消之前的选择
+                this.clearSelection();
+
+                // 选中当前碎片
+                pieceDiv.classList.add('selected');
+                this.selectedPiece = pieceDiv;
+                this.messageEl.textContent = '请点按一个格子放置碎片';
+
+                // 启用翻转按钮
+                if (this.modifiers.rotation) {
+                    document.getElementById('rotateBtn').disabled = false;
+                }
+            }
+            
+            // 处理格子内碎片点击（从touch事件调用）
+            handlePuzzlePieceClick(pieceDiv) {
+                if (this.gameState !== 'playing') return;
+
+                // 取消之前的选择
+                this.clearSelection();
+
+                // 选中当前碎片
+                pieceDiv.classList.add('selected');
+                this.selectedPiece = pieceDiv;
+                this.messageEl.textContent = '已选中格子内的碎片';
+
+                // 启用翻转按钮
+                if (this.modifiers.rotation) {
+                    document.getElementById('rotateBtn').disabled = false;
+                }
+            }
+            
+            // 点击碎片
+            onPieceClick(e, pieceDiv) {
+                e.stopPropagation();
+                if (this.gameState !== 'playing') return;
+                
+                // 如果刚刚完成拖动，不触发点击
+                if (this.isDragging) return;
+
+                // 取消之前的选择
+                this.clearSelection();
+
+                // 选中当前碎片
+                pieceDiv.classList.add('selected');
+                this.selectedPiece = pieceDiv;
+                this.messageEl.textContent = '请点按一个格子放置碎片';
+
+                // 启用翻转按钮
+                if (this.modifiers.rotation) {
+                    document.getElementById('rotateBtn').disabled = false;
+                }
+            }
+
+            // 点击格子内的拼图碎片
+            onPuzzlePieceClick(e, pieceDiv) {
+                e.stopPropagation();
+                if (this.gameState !== 'playing') return;
+
+                // 取消之前的选择
+                this.clearSelection();
+
+                // 选中当前碎片
+                pieceDiv.classList.add('selected');
+                this.selectedPiece = pieceDiv;
+                this.messageEl.textContent = '已选中格子内的碎片';
+
+                // 启用翻转按钮
+                if (this.modifiers.rotation) {
+                    document.getElementById('rotateBtn').disabled = false;
+                }
+            }
+
+            // 点击格子
+            async onCellClick(e, cell) {
+                e.stopPropagation();
+                if (this.gameState !== 'playing') return;
+
+                const existingPiece = cell.querySelector('.puzzle-piece');
+                const targetIndex = parseInt(cell.dataset.index);
+
+                if (this.selectedPiece) {
+                    // 有选中的碎片，放置到格子
+                    const pieceId = this.selectedPiece.dataset.pieceId;
+                    const isFromTray = this.selectedPiece.parentElement === this.piecesContainer;
+
+                    try {
+                        let gameState;
+                        if (isFromTray) {
+                            gameState = await this.apiClient.placeFromTray(pieceId, targetIndex);
+                        } else {
+                            const sourceIndex = parseInt(this.selectedPiece.parentElement.dataset.index);
+                            gameState = await this.apiClient.moveCell(sourceIndex, targetIndex);
+                        }
+
+                        this.updateGameState(gameState);
+                    } catch (error) {
+                        alert('操作失败: ' + error.message);
+                    }
+                } else if (this.selectedCell) {
+                    // 有选中的格子内碎片，进行格子间交换
+                    const sourceIndex = parseInt(this.selectedCell.dataset.index);
+
+                    try {
+                        const gameState = await this.apiClient.moveCell(sourceIndex, targetIndex);
+                        this.updateGameState(gameState);
+                    } catch (error) {
+                        alert('操作失败: ' + error.message);
+                    }
+                } else if (existingPiece) {
+                    // 选中格子内的碎片
+                    this.clearSelection();
+                    existingPiece.classList.add('selected');
+                    this.selectedCell = cell;
+                    this.messageEl.textContent = '请点按另一个格子交换位置';
+                }
+            }
+            
+            // 格子间碎片交换
+            swapGridPieces(sourceCell, targetCell) {
+                const sourcePiece = sourceCell.querySelector('.puzzle-piece');
+                const targetPiece = targetCell.querySelector('.puzzle-piece');
+                
+                if (!sourcePiece) return;
+                
+                // 保存源碎片数据
+                const sourceData = {
+                    bgImage: sourcePiece.style.backgroundImage,
+                    originalRow: sourcePiece.dataset.originalRow,
+                    originalCol: sourcePiece.dataset.originalCol,
+                    pieceId: sourcePiece.dataset.pieceId,
+                    rotated: sourcePiece.dataset.rotated
+                };
+                
+                if (targetPiece) {
+                    // 目标格子有碎片，交换
+                    const targetData = {
+                        bgImage: targetPiece.style.backgroundImage,
+                        originalRow: targetPiece.dataset.originalRow,
+                        originalCol: targetPiece.dataset.originalCol,
+                        pieceId: targetPiece.dataset.pieceId,
+                        rotated: targetPiece.dataset.rotated
+                    };
+                    
+                    // 更新源碎片为目标数据
+                    sourcePiece.style.backgroundImage = targetData.bgImage;
+                    sourcePiece.dataset.originalRow = targetData.originalRow;
+                    sourcePiece.dataset.originalCol = targetData.originalCol;
+                    sourcePiece.dataset.pieceId = targetData.pieceId;
+                    sourcePiece.dataset.rotated = targetData.rotated || 'false';
+                    sourcePiece.style.transform = targetData.rotated === 'true' ? 'rotate(180deg)' : '';
+                    
+                    // 更新目标碎片为源数据
+                    targetPiece.style.backgroundImage = sourceData.bgImage;
+                    targetPiece.dataset.originalRow = sourceData.originalRow;
+                    targetPiece.dataset.originalCol = sourceData.originalCol;
+                    targetPiece.dataset.pieceId = sourceData.pieceId;
+                    targetPiece.dataset.rotated = sourceData.rotated || 'false';
+                    targetPiece.style.transform = sourceData.rotated === 'true' ? 'rotate(180deg)' : '';
+
+                    this.updateAllCellsCorrect();
+                } else {
+                    // 目标格子为空，移动碎片
+                    targetCell.appendChild(sourcePiece);
+                    this.updateAllCellsCorrect();
+                }
+
+                this.moveCount++;
+                this.clearSelection();
+                this.messageEl.textContent = '点按碎片，再点按格子放置';
+                this.checkCompletion();
+            }
+            
+            // 放置碎片到空格子
+            placeToCell(cell) {
+                const bgImage = this.selectedPiece.style.backgroundImage;
+                const originalRow = this.selectedPiece.dataset.originalRow;
+                const originalCol = this.selectedPiece.dataset.originalCol;
+                const pieceId = this.selectedPiece.dataset.pieceId;
+                const rotated = this.selectedPiece.dataset.rotated;
+                
+                // 创建格子内碎片
+                const newPiece = document.createElement('div');
+                newPiece.className = 'puzzle-piece';
+                newPiece.style.backgroundImage = bgImage;
+                newPiece.dataset.originalRow = originalRow;
+                newPiece.dataset.originalCol = originalCol;
+                newPiece.dataset.pieceId = pieceId;
+                if (rotated === 'true') {
+                    newPiece.style.transform = 'rotate(180deg)';
+                    newPiece.dataset.rotated = 'true';
+                }
+
+                // 添加点击事件以便选中和旋转
+                newPiece.addEventListener('click', (e) => this.onPuzzlePieceClick(e, newPiece));
+                
+                // 添加拖动事件
+                this.bindPuzzlePieceDragEvents(newPiece);
+
+                cell.appendChild(newPiece);
+                
+                // 移除碎片区的碎片
+                this.selectedPiece.remove();
+                this.clearSelection();
+
+                this.moveCount++;
+                this.updateAllCellsCorrect();
+                this.checkCompletion();
+            }
+            
+            // 与格子内碎片交换
+            swapWithCell(targetCell, existingPiece) {
+                // 将现有碎片移回碎片区
+                const newPieceItem = document.createElement('div');
+                newPieceItem.className = 'piece-item';
+                newPieceItem.style.backgroundImage = existingPiece.style.backgroundImage;
+                newPieceItem.dataset.pieceId = existingPiece.dataset.pieceId;
+                newPieceItem.dataset.originalRow = existingPiece.dataset.originalRow;
+                newPieceItem.dataset.originalCol = existingPiece.dataset.originalCol;
+                if (existingPiece.dataset.rotated === 'true') {
+                    newPieceItem.style.transform = 'rotate(180deg)';
+                    newPieceItem.dataset.rotated = 'true';
+                }
+                newPieceItem.addEventListener('click', (e) => this.onPieceClick(e, newPieceItem));
+                this.bindDragEvents(newPieceItem);
+                this.piecesContainer.appendChild(newPieceItem);
+                
+                existingPiece.remove();
+                
+                // 放置新碎片
+                this.placeToCell(targetCell);
+            }
+            
+            // 旋转碎片（双击）
+            rotatePiece(e, pieceDiv) {
+                e.stopPropagation();
+                if (!this.modifiers.rotation) return;
+
+                if (pieceDiv.dataset.rotated === 'true') {
+                    pieceDiv.style.transform = 'rotate(0deg)';
+                    pieceDiv.dataset.rotated = 'false';
+                } else {
+                    pieceDiv.style.transform = 'rotate(180deg)';
+                    pieceDiv.dataset.rotated = 'true';
+                }
+                this.checkCompletion();
+            }
+
+            // 旋转选中的碎片（按钮）
+            async rotateSelectedPiece() {
+                if (!this.modifiers.rotation || !this.selectedPiece) return;
+
+                const pieceId = this.selectedPiece.dataset.pieceId;
+
+                try {
+                    const gameState = await this.apiClient.rotatePiece(pieceId);
+                    this.updateGameState(gameState);
+                } catch (error) {
+                    alert('旋转失败: ' + error.message);
+                }
+            }
+            
+            clearSelection() {
+                document.querySelectorAll('.piece-item.selected, .puzzle-piece.selected').forEach(el => {
+                    el.classList.remove('selected');
+                });
+                this.selectedPiece = null;
+                this.selectedCell = null;
+
+                // 禁用翻转按钮
+                if (this.modifiers.rotation) {
+                    document.getElementById('rotateBtn').disabled = true;
+                }
+            }
+            
+            updateCellCorrect(cell, originalRow, originalCol) {
+                const cellRow = parseInt(cell.dataset.row);
+                const cellCol = parseInt(cell.dataset.col);
+                const piece = cell.querySelector('.puzzle-piece');
+                const isRotated = piece?.dataset.rotated === 'true';
+
+                if (parseInt(originalRow) === cellRow && parseInt(originalCol) === cellCol && !isRotated) {
+                    cell.classList.add('correct');
+                } else {
+                    cell.classList.remove('correct');
+                }
+            }
+
+            // 更新所有格子的正确状态
+            updateAllCellsCorrect() {
+                this.cells.forEach(cell => {
+                    const piece = cell.querySelector('.puzzle-piece');
+                    if (piece) {
+                        this.updateCellCorrect(cell, piece.dataset.originalRow, piece.dataset.originalCol);
+                    } else {
+                        cell.classList.remove('correct');
+                    }
+                });
+            }
+            
+            // 打乱碎片
+            async shufflePieces() {
+                try {
+                    const gameState = await this.apiClient.shuffle();
+                    this.updateGameState(gameState);
+                } catch (error) {
+                    alert('重新打乱失败: ' + error.message);
+                }
+            }
+
+            // 自动完成
+            async solvePuzzle() {
+                console.log('solvePuzzle 被调用，当前 moveCount:', this.moveCount);
+                try {
+                    const gameState = await this.apiClient.solve();
+                    console.log('后端返回的 gameState:', gameState);
+                    this.updateGameState(gameState);
+                } catch (error) {
+                    alert('自动完成失败: ' + error.message);
+                }
+            }
+
+            // 更新游戏状态
+            updateGameState(gameState) {
+                console.log('updateGameState 被调用');
+                console.log('  后端返回的 moveCount:', gameState.moveCount);
+                console.log('  当前前端的 moveCount:', this.moveCount);
+                console.log('  是否使用了自动完成:', gameState.metrics?.usedAutoSolve);
+                this.gameState = gameState.gameState;
+                this.moveCount = gameState.moveCount;
+                console.log('  更新后前端的 moveCount:', this.moveCount);
+
+                // 更新实时信息显示
+                this.updateGameStats();
+
+                // 清空当前界面
+                this.gridContainer.innerHTML = '';
+                this.piecesContainer.innerHTML = '';
+
+                // 重新渲染
+                this.renderGameState(gameState);
+
+                // 更新消息
+                if (gameState.gameState === 'completed') {
+                    this.stopTimer();
+                    this.showComplete();
+                } else {
+                    this.messageEl.textContent = gameState.message || '点按碎片，再点按格子放置';
+
+                    // 检查是否有特殊事件消息
+                    if (gameState.message && gameState.message.includes('捣蛋鬼')) {
+                        this.showSpecialAlert('😈 捣蛋鬼出现！', gameState.message, '#ff6b6b');
+                    } else if (gameState.message && gameState.message.includes('显示')) {
+                        this.showSpecialAlert('✨ 隐藏碎片显示！', gameState.message, '#51cf66');
+                    }
+                }
+
+                // 清除选择
+                this.clearSelection();
+            }
+
+            // 检查完成度
+            checkCompletion() {
+                if (!this.cells.length) return;
+                
+                let correctCount = 0;
+                
+                this.cells.forEach(cell => {
+                    const piece = cell.querySelector('.puzzle-piece');
+                    if (piece) {
+                        const cellRow = parseInt(cell.dataset.row);
+                        const cellCol = parseInt(cell.dataset.col);
+                        const originalRow = parseInt(piece.dataset.originalRow);
+                        const originalCol = parseInt(piece.dataset.originalCol);
+                        const isRotated = piece.dataset.rotated === 'true';
+                        
+                        if (originalRow === cellRow && originalCol === cellCol && !isRotated) {
+                            cell.classList.add('correct');
+                            correctCount++;
+                        } else {
+                            cell.classList.remove('correct');
+                        }
+                    }
+                });
+                
+                // 检查隐藏碎片
+                this.checkHiddenPieces();
+                
+                if (correctCount === this.cells.length && this.gameState === 'playing') {
+                    this.gameState = 'completed';
+                    this.stopTimer();
+                    this.showComplete();
+                }
+            }
+            
+            checkHiddenPieces() {
+                if (!this.modifiers.hidden) return;
+                
+                let correctCount = 0;
+                this.cells.forEach(cell => {
+                    const piece = cell.querySelector('.puzzle-piece');
+                    if (piece && piece.dataset.rotated !== 'true') {
+                        const cellRow = parseInt(cell.dataset.row);
+                        const cellCol = parseInt(cell.dataset.col);
+                        if (parseInt(piece.dataset.originalRow) === cellRow && 
+                            parseInt(piece.dataset.originalCol) === cellCol) {
+                            correctCount++;
+                        }
+                    }
+                });
+                
+                const totalVisible = this.pieceData.length - this.hiddenPieces.length;
+                if (correctCount >= totalVisible - 1) {
+                    const hiddenItems = this.piecesContainer.querySelectorAll('[data-hidden="true"]');
+                    hiddenItems.forEach(item => {
+                        item.style.display = '';
+                        item.dataset.hidden = 'false';
+                    });
+                    if (hiddenItems.length > 0) {
+                        this.messageEl.textContent = '👻 隐藏碎片出现了！';
+                    }
+                }
+            }
+            
+            // 捣蛋鬼
+            scheduleTrickster() {
+                const delay = Math.random() * 15000 + 10000;
+                setTimeout(() => {
+                    if (this.gameState === 'playing' && !this.tricksterTriggered) {
+                        this.triggerTrickster();
+                    }
+                }, delay);
+            }
+            
+            async triggerTrickster() {
+                this.tricksterTriggered = true;
+                const count = this.gridSize >= 6 ? 5 : Math.floor(Math.random() * 3) + 1;
+                
+                const placedPieces = [];
+                this.cells.forEach((cell, idx) => {
+                    const piece = cell.querySelector('.puzzle-piece');
+                    if (piece) placedPieces.push({ piece, cellIndex: idx });
+                });
+                
+                if (placedPieces.length < 2) return;
+                
+                this.gameState = 'trickster';
+                this.messageEl.textContent = '😈 捣蛋鬼来啦！';
+                
+                const toMove = this.getRandomIndices(placedPieces.length, Math.min(count, placedPieces.length));
+                
+                for (const idx of toMove) {
+                    const { piece, cellIndex } = placedPieces[idx];
+                    const targetIndex = Math.floor(Math.random() * this.cells.length);
+                    if (targetIndex !== cellIndex) {
+                        const targetPiece = this.cells[targetIndex].querySelector('.puzzle-piece');
+                        if (targetPiece) {
+                            this.cells[cellIndex].appendChild(targetPiece);
+                        }
+                        this.cells[targetIndex].appendChild(piece);
+                    }
+                }
+                
+                await new Promise(r => setTimeout(r, 300));
+                this.gameState = 'playing';
+                this.messageEl.textContent = '游戏继续！';
+                this.checkCompletion();
+            }
+            
+            showComplete() {
+                console.log('showComplete 被调用，当前 moveCount:', this.moveCount);
+                const elapsed = Date.now() - this.startTime;
+                const minutes = Math.floor(elapsed / 60000);
+                const seconds = Math.floor((elapsed % 60000) / 1000);
+                const timeText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // 保存到 localStorage，防止页面切换后丢失
+                localStorage.setItem('lastGameTime', timeText);
+                localStorage.setItem('lastGameSteps', this.moveCount);
+
+                document.getElementById('completeTime').textContent = timeText;
+                document.getElementById('completeSteps').textContent = this.moveCount;
+                console.log('completeSteps 元素已设置为:', this.moveCount);
+
+                setTimeout(() => {
+                    showPage('pageComplete');
+                    // 首次完成游戏自动展示问卷
+                    if (!localStorage.getItem('surveyShown')) {
+                        localStorage.setItem('surveyShown', 'true');
+                        setTimeout(() => {
+                            document.getElementById('surveyModal').classList.add('active');
+                        }, 800);
+                    }
+                }, 500);
+            }
+
+            // 显示特殊事件提示
+            showSpecialAlert(title, message, color) {
+                const alert = document.createElement('div');
+                alert.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%) scale(0.8);
+                    background: ${color};
+                    color: white;
+                    padding: 20px 30px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    z-index: 10000;
+                    text-align: center;
+                    font-size: 1.2rem;
+                    font-weight: bold;
+                    opacity: 0;
+                    transition: all 0.3s ease;
+                `;
+                alert.innerHTML = `
+                    <div style="font-size: 2rem; margin-bottom: 10px;">${title}</div>
+                    <div style="font-size: 1rem; font-weight: normal;">${message}</div>
+                `;
+                document.body.appendChild(alert);
+
+                setTimeout(() => {
+                    alert.style.opacity = '1';
+                    alert.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 10);
+
+                setTimeout(() => {
+                    alert.style.opacity = '0';
+                    alert.style.transform = 'translate(-50%, -50%) scale(0.8)';
+                    setTimeout(() => {
+                        document.body.removeChild(alert);
+                    }, 300);
+                }, 2000);
+            }
+            
+            startTimer() {
+                this.startTime = Date.now();
+                clearInterval(this.timerInterval);
+
+                // 显示实时信息区域
+                document.getElementById('gameStats').style.display = 'flex';
+                this.updateGameStats();
+
+                this.timerInterval = setInterval(() => {
+                    this.updateGameStats();
+                }, 1000);
+            }
+
+            stopTimer() {
+                clearInterval(this.timerInterval);
+            }
+
+            // 更新游戏实时信息
+            updateGameStats() {
+                // 更新步数
+                document.getElementById('statMoves').textContent = this.moveCount;
+
+                // 更新耗时
+                const elapsed = Math.floor((Date.now() - this.startTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('statTime').textContent =
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                // 更新难度词条
+                const modifiers = [];
+                if (this.modifiers.rotation) modifiers.push('🔄 旋转');
+                if (this.modifiers.hidden) modifiers.push('👻 隐藏');
+                if (this.modifiers.trickster) modifiers.push('😈 捣蛋鬼');
+
+                const modifiersEl = document.getElementById('statModifiers');
+                const modifiersTextEl = document.getElementById('statModifiersText');
+
+                if (modifiers.length > 0) {
+                    modifiersEl.style.display = 'flex';
+                    modifiersTextEl.textContent = modifiers.join(' ');
+                } else {
+                    modifiersEl.style.display = 'none';
+                }
+            }
+        }
+
+        // ==================== 新手教程 ====================
+        class Tutorial {
+            constructor() {
+                this.overlay = document.getElementById('tutorialOverlay');
+                this.tipBox = document.getElementById('tutorialTip');
+                this.tipText = document.getElementById('tutorialText');
+                this.currentStep = 0;
+                this.isActive = false;
+                
+                document.getElementById('tutorialBtn').addEventListener('click', () => this.start());
+            }
+            
+            start() {
+                if (this.isActive) return;
+                this.isActive = true;
+                this.overlay.classList.add('active');
+                this.tipText.textContent = '点按碎片选中再点按格子放置，或直接拖动碎片到格子。选中碎片后可使用翻转按钮旋转（如果开启旋转）。点击任意位置关闭教程。';
+                this.tipBox.style.top = '50%';
+                this.tipBox.style.left = '50%';
+                this.tipBox.style.transform = 'translate(-50%, -50%)';
+                
+                this.overlay.addEventListener('click', () => this.end(), { once: true });
+            }
+            
+            end() {
+                this.isActive = false;
+                this.overlay.classList.remove('active');
+            }
+        }
+
+        // ==================== 音乐播放控制 ====================
+        class MusicPlayer {
+            constructor() {
+                this.btn = document.getElementById('musicBtn');
+                this.panel = document.getElementById('musicPanel');
+                this.overlay = document.getElementById('musicOverlay');
+                this.isOpen = false;
+
+                // 本地播放器元素
+                this.audio = document.getElementById('audioPlayer');
+                this.playPauseBtn = document.getElementById('playPauseBtn');
+                this.prevBtn = document.getElementById('prevBtn');
+                this.nextBtn = document.getElementById('nextBtn');
+                this.seekBackBtn = document.getElementById('seekBackBtn');
+                this.seekForwardBtn = document.getElementById('seekForwardBtn');
+                this.progressBar = document.getElementById('progressBar');
+                this.progressFill = document.getElementById('progressFill');
+                this.currentTimeEl = document.getElementById('currentTime');
+                this.totalTimeEl = document.getElementById('totalTime');
+                this.songNameEl = document.getElementById('songName');
+                this.playlistEl = document.getElementById('playlist');
+                this.togglePlaylistBtn = document.getElementById('togglePlaylist');
+                
+                // 播放列表
+                this.playlist = [
+                    { name: 'III - Athletics', file: 'music/III-田径(III - Athletics)_爱给网_aigei_com.mp3' },
+                    { name: '爱乐之城·主题音乐', file: 'music/刘子源 - 爱乐之城·主题音乐 (钢琴连弹)_EG.flac' }
+                ];
+                this.currentIndex = 0;
+                this.isPlaying = false;
+                
+                this.initPlayer();
+                this.initEvents();
+            }
+            
+            initPlayer() {
+                // 渲染播放列表
+                this.renderPlaylist();
+                
+                // 加载第一首歌
+                this.loadSong(0);
+                
+                // 音频事件
+                this.audio.addEventListener('timeupdate', () => this.updateProgress());
+                this.audio.addEventListener('ended', () => this.playNext());
+                this.audio.addEventListener('loadedmetadata', () => {
+                    this.totalTimeEl.textContent = this.formatTime(this.audio.duration);
+                });
+            }
+            
+            initEvents() {
+                this.btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.toggle();
+                });
+
+                this.overlay.addEventListener('click', () => this.close());
+                
+                // 播放/暂停
+                this.playPauseBtn.addEventListener('click', () => this.togglePlay());
+                
+                // 上一首/下一首
+                this.prevBtn.addEventListener('click', () => this.playPrev());
+                this.nextBtn.addEventListener('click', () => this.playNext());
+                
+                // 快退/快进
+                this.seekBackBtn.addEventListener('click', () => this.seek(-10));
+                this.seekForwardBtn.addEventListener('click', () => this.seek(10));
+                
+                // 进度条点击
+                this.progressBar.addEventListener('click', (e) => this.setProgress(e));
+                
+                // 播放列表切换
+                this.togglePlaylistBtn.addEventListener('click', () => {
+                    this.playlistEl.classList.toggle('active');
+                });
+            }
+            
+            renderPlaylist() {
+                this.playlistEl.innerHTML = '';
+                this.playlist.forEach((song, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'playlist-item';
+                    if (index === this.currentIndex) {
+                        item.classList.add('active');
+                    }
+                    item.innerHTML = `<span class="index">${index + 1}</span><span>${song.name}</span>`;
+                    item.addEventListener('click', () => {
+                        this.loadSong(index);
+                        this.play();
+                    });
+                    this.playlistEl.appendChild(item);
+                });
+            }
+            
+            loadSong(index) {
+                this.currentIndex = index;
+                const song = this.playlist[index];
+                this.audio.src = song.file;
+                this.songNameEl.textContent = song.name;
+                this.updatePlaylistActive();
+            }
+            
+            updatePlaylistActive() {
+                const items = this.playlistEl.querySelectorAll('.playlist-item');
+                items.forEach((item, index) => {
+                    item.classList.toggle('active', index === this.currentIndex);
+                });
+            }
+            
+            togglePlay() {
+                if (this.isPlaying) {
+                    this.pause();
+                } else {
+                    this.play();
+                }
+            }
+            
+            play() {
+                this.audio.play();
+                this.isPlaying = true;
+                this.playPauseBtn.textContent = '⏸️';
+            }
+            
+            pause() {
+                this.audio.pause();
+                this.isPlaying = false;
+                this.playPauseBtn.textContent = '▶️';
+            }
+            
+            playNext() {
+                this.currentIndex = (this.currentIndex + 1) % this.playlist.length;
+                this.loadSong(this.currentIndex);
+                this.play();
+            }
+            
+            playPrev() {
+                this.currentIndex = (this.currentIndex - 1 + this.playlist.length) % this.playlist.length;
+                this.loadSong(this.currentIndex);
+                this.play();
+            }
+            
+            seek(seconds) {
+                this.audio.currentTime = Math.max(0, Math.min(this.audio.duration, this.audio.currentTime + seconds));
+            }
+            
+            setProgress(e) {
+                const rect = this.progressBar.getBoundingClientRect();
+                const percent = (e.clientX - rect.left) / rect.width;
+                this.audio.currentTime = percent * this.audio.duration;
+            }
+            
+            updateProgress() {
+                const percent = (this.audio.currentTime / this.audio.duration) * 100 || 0;
+                this.progressFill.style.width = percent + '%';
+                this.currentTimeEl.textContent = this.formatTime(this.audio.currentTime);
+            }
+            
+            formatTime(seconds) {
+                if (isNaN(seconds)) return '0:00';
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            toggle() {
+                if (this.isOpen) {
+                    this.close();
+                } else {
+                    this.open();
+                }
+            }
+
+            open() {
+                this.isOpen = true;
+                this.panel.classList.add('active');
+                this.overlay.classList.add('active');
+                this.btn.classList.add('active');
+            }
+
+            close() {
+                this.isOpen = false;
+                this.panel.classList.remove('active');
+                this.overlay.classList.remove('active');
+                this.btn.classList.remove('active');
+            }
+        }
+
+        // ==================== 原图预览 ====================
+        function initPreviewModal() {
+            const previewBtn = document.getElementById('previewOriginalBtn');
+            const previewModal = document.getElementById('previewModal');
+            const previewImg = document.getElementById('previewModalImage');
+            const closeBtn = document.getElementById('closePreview');
+            
+            previewBtn.addEventListener('click', () => {
+                if (window.puzzleGame && window.puzzleGame.originalImage) {
+                    previewImg.src = window.puzzleGame.originalImage.src;
+                    previewModal.classList.add('active');
+                } else {
+                    alert('请先选择图片');
+                }
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                previewModal.classList.remove('active');
+            });
+            
+            previewModal.addEventListener('click', (e) => {
+                if (e.target === previewModal) {
+                    previewModal.classList.remove('active');
+                }
+            });
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            window.puzzleGame = new PuzzleGame();
+            window.tutorial = new Tutorial();
+            window.musicPlayer = new MusicPlayer();
+            initPreviewModal();
+        });
+    </script>
+
+    <!-- 心理分析报告功能 -->
+    <script src="frontend-integration.js"></script>
+    <script src="puzzle-client.js"></script>
+
+    <!-- 管理员和心理疗愈功能 -->
+    <script src="admin-healing.js"></script>
+
+    <!-- 绑定心理分析报告按钮 -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // 等待所有脚本加载完成
+        setTimeout(function() {
+            const btn = document.getElementById('viewReportBtn');
+            if (btn) {
+                btn.onclick = function() {
+                    if (typeof generatePsychologyReport === 'function') {
+                        generatePsychologyReport();
+                    } else {
+                        alert('心理分析功能加载失败，请刷新页面重试');
+                    }
+                };
+                console.log('✅ 心理分析报告按钮已绑定');
+            } else {
+                console.error('❌ 未找到心理分析报告按钮');
+            }
+        }, 1000);
+    });
+    </script>
+
+    <!-- 心理分析报告弹窗 -->
+    <div id="reportModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:20000; justify-content:center; align-items:center;" onclick="closeReportModal(event)">
+        <div id="reportContent" style="background:white; border-radius:20px; max-width:90%; max-height:80%; overflow:auto; padding:30px; box-shadow:0 10px 40px rgba(0,0,0,0.3);" onclick="event.stopPropagation()">
+            <h3 style="color:#667eea; margin-bottom:10px; font-size:1.5rem; text-align:center;">📊 心理分析报告</h3>
+            <p style="text-align:center; font-size:0.75rem; color:#999; margin-bottom:20px; line-height:1.4;">
+                ⚠️ 本报告由 AI 辅助生成，仅供参考，不具备医学诊断效力。<br>
+                如有心理困扰，请寻求专业心理咨询师或医疗机构的帮助。
+            </p>
+            <div id="reportText" style="line-height:1.8; font-size:0.95rem; color:#333; min-height:100px;"></div>
+            <button onclick="document.getElementById('reportModal').style.display='none'" style="margin-top:20px; width:100%; padding:12px; background:#667eea; color:white; border:none; border-radius:10px; font-size:1rem; cursor:pointer;">关闭</button>
+        </div>
+    </div>
+
+    <script>
+    // 点击报告区域外关闭弹窗
+    function closeReportModal(event) {
+        if (event.target.id === 'reportModal') {
+            document.getElementById('reportModal').style.display = 'none';
+        }
+    }
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,23 @@
+services:
+  htpgame:
+    build: .
+    container_name: htpgame
+    restart: always
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - HOST=127.0.0.1
+      - TRUST_LOCAL_NGINX=1
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - htpgame-network
+
+networks:
+  htpgame-network:
+    driver: bridge
